@@ -27,8 +27,14 @@ jobs:
       - name: Extract app
         run: unzip -o app.zip -d .
 
-      - name: Build debug APK
-        run: gradle :app:assembleDebug --no-daemon
+      - name: Show project structure
+  run: |
+    find . -maxdepth 4 -type f | sort
+    echo "----- GRADLE TASKS -----"
+    gradle tasks --all --no-daemon
+    
+- name: Build debug APK
+  run: gradle :app:assembleDebug --no-daemon
 
       - uses: actions/upload-artifact@v4
         with:
